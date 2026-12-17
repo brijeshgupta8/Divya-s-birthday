@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>For Divya 💌</title>
+  <meta name="description" content="A little something, made just for you. Open it when you are ready ✨">
+  <meta name="theme-color" content="#1c0b27">
+
+  <!-- Link preview (WhatsApp, iMessage, Telegram...). Kept vague on purpose so the surprise is not spoiled.
+       After publishing, replace assets/preview.jpg below with the FULL web address of the image (see README). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A little something for you 💌">
+  <meta property="og:description" content="Open it when you are ready ✨">
+  <meta property="og:image" content="assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A sealed envelope under a starry night sky">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,500;1,600;1,700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-night" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="bg-party" aria-hidden="true"></div>
+
+  <main id="stage">
+    <!-- 1. CLOSED CARD -->
+    <section class="screen cover active" id="cover" aria-label="A closed birthday card">
+      <div class="card-float">
+        <div class="card-scaler" id="cardScaler">
+          <div class="card" id="card">
+            <div class="card-inside">
+              <div class="inside-content">
+                <span class="inside-spark" aria-hidden="true">✨</span>
+                <p class="inside-title">A few words,<br>just for you</p>
+                <span class="inside-env" aria-hidden="true">💌</span>
+              </div>
+            </div>
+            <div class="card-front">
+              <div class="face front">
+                <div class="foil-frame" aria-hidden="true"></div>
+                <span class="front-stars" aria-hidden="true">✦ ✧ ✦</span>
+                <span class="front-for">For</span>
+                <h1 class="front-name" data-name>Divya</h1>
+                <svg class="front-flourish" viewBox="0 0 120 16" aria-hidden="true">
+                  <path d="M2 8 C 22 0, 38 16, 60 8 C 82 0, 98 16, 118 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                  <circle cx="60" cy="8" r="2.4" fill="currentColor"/>
+                </svg>
+              </div>
+              <div class="face back">
+                <span class="back-moon" aria-hidden="true">🌙</span>
+                <p class="back-text">made with love<br>for someone<br>truly special</p>
+                <span class="back-stars" aria-hidden="true">✦ ✧ ✦</span>
+              </div>
+            </div>
+            <div class="ribbon" aria-hidden="true"><span class="ribbon-l"></span><span class="ribbon-r"></span></div>
+            <div class="seal" id="seal" aria-hidden="true">
+              <span class="seal-half sl"><span class="seal-in" data-initial>D</span></span>
+              <span class="seal-half sr"><span class="seal-in" data-initial>D</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="open-btn" id="openBtn" type="button" tabindex="-1">Tap to open the birthday card 💌</button>
+    </section>
+
+    <!-- 2 + 3. LETTER PAGES -->
+    <section class="screen letters" id="letters" aria-label="Letter">
+      <div class="paper-stack">
+        <article class="paper" id="page2" aria-label="Letter, page 2">
+          <div class="paper-scroll">
+            <div class="paper-orn" aria-hidden="true"><i></i><span>❦</span><i></i></div>
+            <div class="note" id="note2"></div>
+            <p class="signature" id="signature"><span data-signoff>With love,</span><span class="sig-name" data-sender></span></p>
+          </div>
+          <span class="page-num" aria-hidden="true">~ 2 ~</span>
+        </article>
+        <article class="paper" id="page1" aria-label="Letter, page 1">
+          <div class="paper-scroll">
+            <div class="paper-orn" aria-hidden="true"><i></i><span>❦</span><i></i></div>
+            <div class="note" id="note1"></div>
+          </div>
+          <span class="page-num" aria-hidden="true">~ 1 ~</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. CELEBRATION -->
+    <section class="screen party" id="party" aria-label="Birthday celebration">
+      <div class="stickers" id="stickers" aria-hidden="true"></div>
+      <div class="party-scroll" id="partyScroll">
+        <div class="bunting" aria-label="Happy Birthday banner">
+          <div class="bunting-row" id="bunting1"></div>
+          <div class="bunting-row row2" id="bunting2"></div>
+        </div>
+        <div class="party-content">
+          <p class="date-pill reveal" id="dateText">31st December 2026</p>
+          <div class="age-wrap reveal" id="ageWrap">
+            <div class="age-rays" aria-hidden="true"></div>
+            <div class="age" id="ageNum" aria-live="polite">0</div>
+          </div>
+          <p class="age-line reveal" id="ageLine">You are 24 years old now!</p>
+          <button class="cake reveal" id="cake" type="button" aria-label="Birthday cake. Tap to blow out the candles">
+            <span class="cake-halo" aria-hidden="true"></span>
+            <span class="cake-glow" aria-hidden="true"></span>
+            <span class="candles" aria-hidden="true">
+              <span class="candle"><span class="flame"></span><span class="smoke"></span></span>
+              <span class="candle"><span class="flame"></span><span class="smoke"></span></span>
+              <span class="candle"><span class="flame"></span><span class="smoke"></span></span>
+              <span class="candle"><span class="flame"></span><span class="smoke"></span></span>
+              <span class="candle"><span class="flame"></span><span class="smoke"></span></span>
+            </span>
+            <span class="tier top" aria-hidden="true"><span class="drip"></span></span>
+            <span class="tier bottom" aria-hidden="true"><span class="drip"></span><span class="sprinkles"></span></span>
+            <span class="plate" aria-hidden="true"></span>
+          </button>
+          <p class="cake-hint reveal" id="cakeHint"><span class="hint-finger" aria-hidden="true">👆</span> Tap the cake to blow out the candles</p>
+          <div class="wish" id="wish" hidden>
+            <p class="wish-msg" data-final></p>
+            <p class="wish-from">~ <span data-sender></span></p>
+          </div>
+          <button class="replay-btn reveal" id="replayBtn" type="button">Replay 🔁</button>
+        </div>
+      </div>
+      <div class="balloons" id="balloons"></div>
+      <div class="popper left" aria-hidden="true"><span>🎉</span></div>
+      <div class="popper right" aria-hidden="true"><span>🎉</span></div>
+      <div class="lights" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <!-- Final message -->
+  <div class="finale" id="finale" role="dialog" aria-modal="true" aria-labelledby="finaleMsg" hidden>
+    <div class="finale-card">
+      <span class="finale-heart" aria-hidden="true">💖</span>
+      <p class="finale-msg" id="finaleMsg" data-final></p>
+      <p class="finale-from">~ <span data-sender></span></p>
+      <div class="finale-actions">
+        <button class="btn-soft" id="finaleClose" type="button">Back to the party 🎈</button>
+        <button class="btn-main" id="finaleReplay" type="button">Replay 🔁</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav" id="nav" aria-label="Pages">
+    <button class="nav-btn prev" id="prevBtn" type="button" aria-label="Previous page">‹</button>
+    <div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <button class="nav-btn next" id="nextBtn" type="button" aria-label="Next page"><span id="nextLabel">Next</span> ›</button>
+  </nav>
+
+  <button class="mute-btn" id="muteBtn" type="button" aria-label="Mute music" aria-pressed="false">
+    <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
