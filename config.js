@@ -11,7 +11,7 @@
 
 window.BIRTHDAY_CONFIG = {
   /* Her name: shown on the card front, the wax seal, the banner and the title. */
-  name: "Divuu",
+  name: "Divya",
 
   /* The age she is turning. The big number counts up to this. */
   age: 24,
@@ -20,7 +20,7 @@ window.BIRTHDAY_CONFIG = {
   date: "31st December 2026",
 
   /* ---------- Letter, page 1 ---------- */
-  note1: `Dear Divuu,
+  note1: `Dear Divya,
 
 Some people make ordinary days feel a little brighter just by being in them. You are one of those people.
 
@@ -29,14 +29,14 @@ You came into my life and quietly made it happier. And even now, talking to you 
 So today is all about you. Take a moment, smile, and let yourself be celebrated.`,
 
   /* ---------- Letter, page 2 ---------- */
-  note2: `Divuu,
+  note2: `Divya,
 
 Yes, you were always special to me, and you still are. How could you not be? 😊 Destiny had other plans, and that's okay. Some people are not meant to be ours, they are just meant to make life beautiful.
 
 We had our little ups and downs in recent days, but my good wishes for you never changed. Thank you for coming into my life, for being there as a friend, and for being exactly who you are.✨`,
 
   /* Shown after she blows out the candles. */
-  finalMessage: "Happy 24th, Divuu! May this be your most beautiful year yet. 💖",
+  finalMessage: "Happy 24th, Divya! May this be your most beautiful year yet. 💖",
 
   /* The words above your name at the end of page 2. */
   signOff: "With love,",
